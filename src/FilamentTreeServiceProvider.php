@@ -7,6 +7,7 @@ use Filament\Support\Assets\Css;
 use Filament\Support\Assets\Js;
 use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Database\Schema\Blueprint;
+use Livewire\Blaze\Blaze;
 use SolutionForest\FilamentTree\Commands\MakeTreePageCommand;
 use SolutionForest\FilamentTree\Commands\MakeTreeWidgetCommand;
 use SolutionForest\FilamentTree\Macros\BlueprintMarcos;
@@ -33,6 +34,10 @@ class FilamentTreeServiceProvider extends PackageServiceProvider
     public function boot()
     {
         parent::boot();
+
+        Blaze::enable();
+        Blaze::optimize()
+            ->add(resource_path('views/components'));
 
         $this->registerBlueprintMacros();
     }
